@@ -1,5 +1,10 @@
 # Classifieur Pokémon (Gen 1)
 
+
+## 🚀 Démo en ligne
+
+[Accéder à l'application Streamlit](https://pokemon-classification-pukre4y6vggqbynntptecx.streamlit.app/)
+
 Projet de classification d'images Pokémon basé sur **PyTorch** et **MobileNetV2** en **transfer learning**.
 
 L'objectif est de reconnaître automatiquement l'espèce d'un Pokémon à partir d'une image, sur un jeu de données organisé par dossiers de classes dans `PokemonData/`.
