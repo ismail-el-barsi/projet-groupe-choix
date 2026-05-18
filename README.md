@@ -215,6 +215,19 @@ Le modèle dépasse donc très largement le baseline aléatoire.
 
 ---
 
+## Tests adversariaux
+
+| Input | Comportement observé | Explication |
+|---|---|---|
+| Image PNG normale (happy path) : `OIP-2626002547.jpg` (Pikachu) | Prédit **Pikachu (98,5 %)**, top-5: Eevee/Weedle/Raichu (0,3 %) et Wigglytuff (0,1 %) | Exemple conforme au dataset, le modèle est très confiant |
+| Image très basse résolution (5x5) | Prédiction instable, confiance artificiellement élevée | Le resize crée des artefacts, le softmax normalise toujours |
+| Photo hors distribution (ex. selfie) | Prédit une classe Pokémon | Pas de détection hors-distribution, softmax force une classe |
+| Image ambigüe (deux classes proches) | Top-1 incertain, top-5 inclut la bonne classe | Classes visuellement proches, incertitude naturelle |
+| Image .tiff non supportée | Erreur de chargement ou refus | Formats attendus: JPG/PNG/WebP/BMP/GIF |
+
+
+---
+
 ## 7. Analyse des performances
 
 ### Matrice de confusion
